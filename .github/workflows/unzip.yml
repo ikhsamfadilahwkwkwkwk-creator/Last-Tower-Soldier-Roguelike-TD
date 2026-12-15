@@ -1,9 +1,14 @@
 name: Unzip Repository
 on:
   workflow_dispatch:
+    inputs:
+      zip_name:
+        description: 'Optional exact ZIP file name in the repo root (leave empty = newest obsidian-tower-repo*.zip)'
+        required: false
+        default: ''
   push:
     paths:
-      - 'obsidian-tower-repo.zip'
+      - '*.zip'
 permissions:
   contents: write
 jobs:
@@ -11,15 +16,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Extract ZIP into repo root
+        with:
+          fetch-depth: 0
+      - name: Pick and extract the newest ZIP
+        env:
+          ZIP_NAME: ${{ github.event.inputs.zip_name }}
         run: |
-          if [ ! -f obsidian-tower-repo.zip ]; then echo "obsidian-tower-repo.zip not found in repo root"; exit 1; fi
-          unzip -o -q obsidian-tower-repo.zip -x '.github/*' -d .
-          rm -f obsidian-tower-repo.zip
+          pick=""
+          if [ -n "$ZIP_NAME" ]; then
+            pick="$ZIP_NAME"
+          else
+            best=-1
+            for f in obsidian-tower-repo*.zip; do
+              [ -e "$f" ] || continue
+              t=$(git log -1 --format=%ct -- "$f" 2>/dev/null)
+              t=${t:-0}
+              n=$(printf '%s' "$f" | sed -n 's/.*(\([0-9][0-9]*\)).*/\1/p')
+              n=${n:-0}
+              key=$((t * 1000 + n))
+              echo "candidate: '$f' commit_time=$t number=$n"
+              if [ "$key" -ge "$best" ]; then best=$key; pick="$f"; fi
+            done
+          fi
+          if [ -z "$pick" ] || [ ! -f "$pick" ]; then echo "No ZIP found (looked for obsidian-tower-repo*.zip)"; exit 1; fi
+          echo "Extracting: $pick"
+          unzip -o -q "$pick" -x '.github/*' -d .
+          rm -f obsidian-tower-repo*.zip
+          if [ -n "$ZIP_NAME" ]; then rm -f "$ZIP_NAME"; fi
+          test -f index.html || { echo "index.html missing after extract"; exit 1; }
           ls -la
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then echo "Nothing to commit"; else git commit -m "Extract obsidian-tower-repo.zip" && git push; fi
+          if git diff --cached --quiet; then echo "Nothing to commit"; else git commit -m "Extract obsidian tower repo ZIP" && git push; fi
