@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Obsidian Roguelike</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07040a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<button id="btn-pause" class="pixbtn" hidden aria-label="Pause"><i></i><i></i></button>
+
+<!-- PREP (menu between runs) -->
+<section id="prep" class="screen" hidden>
+  <header class="bar1">
+    <nav id="stage-tabs" class="tabs"></nav>
+    <div class="cur"><img src="assets/ui/currency/crown_3x.png" alt=""><b id="p-crowns">0</b><img src="assets/ui/currency/coin_3x.png" alt=""><b id="p-coins">0</b><img src="assets/ui/currency/shard_3x.png" alt=""><b id="p-shards">0</b></div>
+    <button id="btn-snd" class="btn sm">SND</button>
+    <button id="btn-rst" class="btn sm">RST</button>
+  </header>
+  <div id="elrow"></div>
+  <div id="eltip" class="frame" hidden></div>
+  <div id="p-info"></div>
+  <footer class="actions">
+    <button id="btn-slots" class="btn">SLOTS (7)</button>
+    <button id="btn-skills" class="btn">SKILLS</button>
+    <button id="btn-recruit" class="btn">RECRUIT</button>
+    <button id="btn-start" class="cta" aria-label="Start run"><img src="assets/ui/buttons/cta_primary_3x.png" alt="START RUN"></button>
+  </footer>
+  <div id="by">BY IKHSAN FADILAH</div>
+</section>
+
+<!-- SLOTS -->
+<section id="slots" class="panel" hidden>
+  <header class="hdr"><b id="sl-title">SLOTS (7)</b><span class="sp"></span><span class="cur2"><img src="assets/ui/currency/shard_3x.png" alt=""><b id="sl-shards">0</b></span><button class="btn sm" data-act="merge">MERGE x3</button><button class="btn sm" id="sl-salv" data-act="salvmode">SALVAGE</button><button class="btn sm x" data-act="close">X</button></header>
+  <div class="slbody">
+    <div class="slleft">
+      <div id="sl-slots"></div>
+      <div id="sl-inspect" class="frame"></div>
+    </div>
+    <div class="slright">
+      <div id="sl-filters"></div>
+      <div id="sl-grid"></div>
+      <div id="sl-salvbar" class="frame" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="panel" hidden>
+  <header class="hdr"><b>SKILLS</b><span class="sp"></span><span class="cur2"><img src="assets/ui/currency/crown_3x.png" alt=""><b id="sk-crowns">0</b><img src="assets/ui/currency/coin_3x.png" alt=""><b id="sk-coins">0</b></span><button class="btn sm" data-act="center">CENTER</button><button class="btn sm x" data-act="close">X</button></header>
+  <canvas id="tree"></canvas>
+  <footer id="sk-detail" class="frame"></footer>
+</section>
+
+<!-- RECRUIT -->
+<section id="recruit" class="modal" hidden>
+  <div class="mbox frame">
+    <div id="rc-card"></div>
+    <div id="rc-info"></div>
+    <div class="mrow"><button class="btn" data-act="again" id="rc-again">RECRUIT</button><button class="btn" data-act="close">CLOSE</button></div>
+  </div>
+</section>
+
+<!-- PAUSE -->
+<section id="pause" class="modal" hidden>
+  <div class="mbox frame">
+    <h2>PAUSED</h2>
+    <div class="mrow col">
+      <button class="btn" data-act="resume">RESUME</button>
+      <button class="btn" data-act="snd" id="pz-snd">SOUND: ON</button>
+      <button class="btn" data-act="touch" id="pz-touch">TOUCH: OFFSET</button>
+      <button class="btn warn" data-act="retreat">RETREAT</button>
+    </div>
+  </div>
+</section>
+
+<!-- BOON -->
+<section id="boon" class="modal" hidden>
+  <div class="mbox wide frame">
+    <h2 id="bn-title">CHOOSE A BOON</h2>
+    <div id="bn-cards"></div>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="modal" hidden>
+  <div class="mbox frame">
+    <h2 id="rs-title">DEFEAT</h2>
+    <div id="rs-body"></div>
+    <div class="mrow"><button class="btn" data-act="again">RUN AGAIN</button><button class="btn" data-act="menu">MENU</button></div>
+  </div>
+</section>
+
+<div id="boot"><div id="boot-bar"><i></i></div><span>LOADING CRYPT</span></div>
+
+<script src="src/util.js"></script>
+<script src="src/assetlist.js"></script>
+<script src="src/castle_data.js"></script>
+<script src="src/data.js"></script>
+<script src="src/save.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/assets.js"></script>
+<script src="src/battle.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/skilltree.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>

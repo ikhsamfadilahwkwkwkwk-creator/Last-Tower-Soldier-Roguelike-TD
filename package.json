@@ -1,0 +1,19 @@
+{
+  "name": "obsidian-tower",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Obsidian Roguelike - incremental roguelite tower-defense (offline-first, Capacitor Android).",
+  "scripts": {
+    "start": "node tools/serve.js",
+    "prepare:www": "node tools/prepare-www.js",
+    "sim": "node tools/sim.js 5 0",
+    "stress": "node tools/stress.js",
+    "verify": "python3 tools/verify.py",
+    "sync": "node tools/prepare-www.js && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  }
+}
